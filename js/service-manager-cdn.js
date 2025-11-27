@@ -205,7 +205,7 @@ class ServiceManager {
     modal.className =
       "fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50";
 
-    // Generate tags HTML using shared template pattern
+    // Generate tags HTML (same pattern as createServiceCard and module version's modal)
     const tagsHtml = service.tags
       ? service.tags
           .map(
