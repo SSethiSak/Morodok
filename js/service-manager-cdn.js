@@ -107,6 +107,8 @@ class ServiceManager {
         this.filters.search = e.target.value;
         this.applyFilters();
       });
+    } else {
+      console.warn("Search input element not found");
     }
 
     // Price filter
@@ -117,6 +119,8 @@ class ServiceManager {
         this.filters.priceRange = this.getPriceRange(value);
         this.applyFilters();
       });
+    } else {
+      console.warn("Price filter element not found");
     }
 
     // Level filter
@@ -126,6 +130,8 @@ class ServiceManager {
         this.filters.level = e.target.value;
         this.applyFilters();
       });
+    } else {
+      console.warn("Level filter element not found");
     }
   }
 
