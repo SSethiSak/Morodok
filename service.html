@@ -6,140 +6,54 @@
     <title>Morodok Services</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Add Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-    <header>
-        <h1>Our Services at Morodok</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="service.html">Services</a></li>
-                <li><a href="agency.html">Agency</a></li>
-            </ul>
-        </nav>
-    </header> 
+    <!-- Header Container - Will be populated by JavaScript -->
+    <div id="header-container"></div>
 
     <!-- Main -->
     <main class="max-w-7xl mx-auto px-6 py-10">
-
         <h2 class="text-3xl font-bold text-gray-800 mb-6">Services We Offer</h2>
 
-        <!-- Services Grid -->
-        <div class="grid md:grid-cols-2 gap-8">
-
-            <!-- CARD 1 -->
-            <div class="bg-white shadow-md rounded-xl p-8 border border-gray-200">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-2xl font-semibold text-gray-900">Proofreader Service</h3>
-                    <span class="text-lg font-bold text-gray-800">$25</span>
-                </div>
-
-                <p class="text-gray-500 text-sm mb-1">Fixed-price • Posted recently</p>
-                <p class="text-blue-700 font-medium mb-4">Expert Level</p>
-
-                <p class="text-gray-700 leading-relaxed mb-6">
-                    We offer professional proofreading services to ensure your text is polished, error-free, and ready for publication.
-                </p>
-
-                <!-- Tags -->
-                <div class="flex flex-wrap gap-3 mb-6">
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Editing</span>
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">English</span>
-                </div>
-
-                <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700">
-                    See more
-                </button>
-            </div>
-
-            <!-- CARD 2 -->
-            <div class="bg-white shadow-md rounded-xl p-8 border border-gray-200">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-2xl font-semibold text-gray-900">Graphic Design Service</h3>
-                    <span class="text-lg font-bold text-gray-800">$35</span>
-                </div>
-
-                <p class="text-gray-500 text-sm mb-1">Fixed-price • 1 week ago</p>
-                <p class="text-blue-700 font-medium mb-4">Entry Level</p>
-
-                <p class="text-gray-700 leading-relaxed mb-6">
-                    Need logos, banners, or social media designs? Our team creates modern, high-quality graphics tailored to your brand.
-                </p>
-
-                <!-- Tags -->
-                <div class="flex flex-wrap gap-3 mb-6">
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Photoshop</span>
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Poster</span>
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Design</span>
-                </div>
-
-                <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700">
-                    See more
-                </button>
-            </div>
-
-            <!-- CARD 3 -->
-            <div class="bg-white shadow-md rounded-xl p-8 border border-gray-200">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-2xl font-semibold text-gray-900">Khmer Transcription Project</h3>
-                    <span class="text-lg font-bold text-gray-800">$40</span>
-                </div>
-
-                <p class="text-gray-500 text-sm mb-1">Fixed-price • Posted recently</p>
-                <p class="text-blue-700 font-medium mb-4">Expert Level</p>
-
-                <p class="text-gray-700 leading-relaxed mb-6">
-                    We provide accurate Khmer transcription services, converting audio and video content into written Khmer text with precision and cultural authenticity.
-                </p>
-
-                <!-- Tags -->
-                <div class="flex flex-wrap gap-3 mb-6">
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Khmer</span>
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Khmer to English Translation</span>
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Data Entry</span>
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Typing</span>
-                </div>
-
-                <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700">
-                    See more
-                </button>
-            </div>
-
-            <!-- CARD 4 -->
-            <div class="bg-white shadow-md rounded-xl p-8 border border-gray-200">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-2xl font-semibold text-gray-900">Native Khmer Translator</h3>
-                    <span class="text-lg font-bold text-gray-800">$45</span>
-                </div>
-
-                <p class="text-gray-500 text-sm mb-1">Fixed-price • 2 weeks ago</p>
-                <p class="text-blue-700 font-medium mb-4">Expert Level</p>
-
-                <p class="text-gray-700 leading-relaxed mb-6">
-                    Our native Khmer speakers provide expert translation services, ensuring your content is accurately conveyed with cultural nuance and linguistic precision for both English-to-Khmer and Khmer-to-English projects.
-                </p>
-
-                <!-- Tags -->
-                <div class="flex flex-wrap gap-3 mb-6">
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">English to Khmer</span>
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Khmer to English</span>
-                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Typing</span>
-                </div>
-
-                <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700">
-                    See more
-                </button>
-            </div>
-
+        <!-- Search and Filters -->
+        <div class="mb-8 flex gap-4 flex-wrap">
+            <input type="text" id="serviceSearch" placeholder="Search services..." 
+                   class="px-4 py-2 border rounded-lg flex-1 min-w-64">
+            <select id="priceFilter" class="px-4 py-2 border rounded-lg">
+                <option value="">All Prices</option>
+                <option value="low">Under $30</option>
+                <option value="mid">$30-$40</option>
+                <option value="high">Over $40</option>
+            </select>
+            <select id="levelFilter" class="px-4 py-2 border rounded-lg">
+                <option value="">All Levels</option>
+                <option value="Entry Level">Entry Level</option>
+                <option value="Expert Level">Expert Level</option>
+            </select>
         </div>
 
+        <!-- Services Grid -->
+        <div id="services-container" class="grid md:grid-cols-2 gap-8">
+            <!-- Services will be loaded dynamically -->
+            <div class="col-span-2 text-center py-8">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                <p class="mt-2 text-gray-600">Loading services...</p>
+            </div>
+        </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Morodok. All rights reserved.</p>
-    </footer>
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
 
+    <!-- Load scripts in the correct order -->
+    <script src="js/components/header.js"></script>
+    <script src="js/components/footer.js"></script>
+    <!-- Load supabase client (CDN version) -->
+    <script src="js/supabase-cdn.js"></script>
+    <!-- Load service manager (CDN version) -->
+    <script src="js/service-manager-cdn.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

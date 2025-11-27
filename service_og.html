@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morodok Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <header class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center">
+              <h1 class="text-2xl font-bold text-blue-600">Morodok</h1>
+              <span class="ml-2 text-sm text-gray-500">Professional Services</span>
+            </div>
+            <nav class="hidden md:flex">
+              <ul class="flex space-x-8">
+                <li><a href="index.html" class="text-gray-600 hover:text-blue-600 transition"">Home</a></li>
+                <li><a href="service.html" class="text-blue-600 font-medium">Services</a></li>
+                <li><a href="agency.html" class="text-gray-600 hover:text-blue-600 transition">Agency</a></li>
+                <li><a href="contact.html" class="text-gray-600 hover:text-blue-600 transition">Contact</a></li>
+              </ul>
+            </nav>
+            <!-- Mobile menu button -->
+            <button id="mobileMenuBtn" class="md:hidden p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+    <!-- Main -->
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Services We Offer</h2>
+
+        <!-- Services Grid -->
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- CARD 1 -->
+            <div class="bg-white shadow-md rounded-xl p-8 border border-gray-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-semibold text-gray-900">Proofreader Service</h3>
+                    <span class="text-lg font-bold text-gray-800">$25</span>
+                </div>
+
+                <p class="text-gray-500 text-sm mb-1">Fixed-price • Posted recently</p>
+                <p class="text-blue-700 font-medium mb-4">Expert Level</p>
+
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    We offer professional proofreading services to ensure your text is polished, error-free, and ready for publication.
+                </p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Editing</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">English</span>
+                </div>
+
+                <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700">
+                    See more
+                </button>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="bg-white shadow-md rounded-xl p-8 border border-gray-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-semibold text-gray-900">Graphic Design Service</h3>
+                    <span class="text-lg font-bold text-gray-800">$35</span>
+                </div>
+
+                <p class="text-gray-500 text-sm mb-1">Fixed-price • 1 week ago</p>
+                <p class="text-blue-700 font-medium mb-4">Entry Level</p>
+
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Need logos, banners, or social media designs? Our team creates modern, high-quality graphics tailored to your brand.
+                </p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Photoshop</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Poster</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Design</span>
+                </div>
+
+                <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700">
+                    See more
+                </button>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="bg-white shadow-md rounded-xl p-8 border border-gray-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-semibold text-gray-900">Khmer Transcription Project</h3>
+                    <span class="text-lg font-bold text-gray-800">$40</span>
+                </div>
+
+                <p class="text-gray-500 text-sm mb-1">Fixed-price • Posted recently</p>
+                <p class="text-blue-700 font-medium mb-4">Expert Level</p>
+
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    We provide accurate Khmer transcription services, converting audio and video content into written Khmer text with precision and cultural authenticity.
+                </p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Khmer</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Khmer to English Translation</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Data Entry</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Typing</span>
+                </div>
+
+                <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700">
+                    See more
+                </button>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="bg-white shadow-md rounded-xl p-8 border border-gray-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-semibold text-gray-900">Native Khmer Translator</h3>
+                    <span class="text-lg font-bold text-gray-800">$45</span>
+                </div>
+
+                <p class="text-gray-500 text-sm mb-1">Fixed-price • 2 weeks ago</p>
+                <p class="text-blue-700 font-medium mb-4">Expert Level</p>
+
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Our native Khmer speakers provide expert translation services, ensuring your content is accurately conveyed with cultural nuance and linguistic precision for both English-to-Khmer and Khmer-to-English projects.
+                </p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">English to Khmer</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Khmer to English</span>
+                    <span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">Typing</span>
+                </div>
+
+                <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700">
+                    See more
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Morodok. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
