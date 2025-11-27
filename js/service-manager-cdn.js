@@ -204,6 +204,17 @@ class ServiceManager {
     const modal = document.createElement("div");
     modal.className =
       "fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50";
+
+    // Generate tags HTML using shared template pattern
+    const tagsHtml = service.tags
+      ? service.tags
+          .map(
+            (tag) =>
+              `<span class="px-3 py-1 bg-gray-100 rounded-full text-gray-700 text-sm">${tag}</span>`
+          )
+          .join("")
+      : "";
+
     modal.innerHTML = `
       <div class="bg-white rounded-lg p-8 max-w-2xl mx-4 max-h-96 overflow-y-auto">
         <div class="flex justify-between items-start mb-4">
@@ -223,6 +234,10 @@ class ServiceManager {
         <p class="text-gray-700 mb-6 leading-relaxed">
           ${service.custom_description || service.services.description}
         </p>
+        
+        <div class="flex flex-wrap gap-3 mb-6">
+          ${tagsHtml}
+        </div>
         
         <div class="flex gap-4">
           <button class="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700" 
