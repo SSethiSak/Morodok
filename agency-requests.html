@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Requests</title>
+    <link rel="stylesheet" href="../css/request-styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/components/header.js" defer></script>
+    <script src="../js/components/footer.js" defer></script>
+    <script src="../js/request-manager.js" defer></script>
+</head>
+<body>
+    <div id="header-container"></div>
+
+    <main class="p-20 bg-[#111727] min-h-screen">
+        <section id="request-inbox" class="mb-12">
+            <h1 class="text-5xl font-bold text-white mb-10">Client Hiring Requests</h1>
+            <p class="text-xl text-gray-300 mb-8">View and manage all client hiring requests below:</p>
+
+            <table class="min-w-full bg-white rounded-lg shadow-md">
+                <thead>
+                    <tr class="bg-gray-800 text-white">
+                        <th class="py-3 px-4">Request ID</th>
+                        <th class="py-3 px-4">Client Name</th>
+                        <th class="py-3 px-4">Project Title</th>
+                        <th class="py-3 px-4">Status</th>
+                        <th class="py-3 px-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="request-table-body">
+                    <!-- Request rows will be populated here by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+</body>
+</html>

@@ -1,5 +1,4 @@
 // Main JavaScript file for Morodok project
-
 // DOM Content Loaded Event
 document.addEventListener("DOMContentLoaded", function () {
   console.log("Morodok website loaded successfully!");

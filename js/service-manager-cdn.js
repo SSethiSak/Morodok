@@ -92,7 +92,7 @@ class ServiceManager {
             See more
           </button>
           <button class="px-6 py-2 border border-blue-600 text-blue-600 font-semibold rounded-lg hover:bg-blue-50 contact-btn">
-            Contact Agency
+            Learn more about Agency
           </button>
         </div>
       </div>
@@ -226,11 +226,10 @@ class ServiceManager {
         
         <div class="flex gap-4">
           <button class="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700" 
-                  onclick="window.serviceManager.contactAgency('${
-                    service.id
-                  }')">
-            Contact ${service.agencies.name}
+                  onclick="window.serviceManager.serviceForm('${service.id}')">
+            Contact & Hire ${service.agencies.name}
           </button>
+          
           <button class="px-6 py-3 bg-gray-300 text-gray-700 rounded hover:bg-gray-400" 
                   onclick="this.closest('.fixed').remove()">
             Close
@@ -239,6 +238,22 @@ class ServiceManager {
       </div>
     `;
     return modal;
+  }
+
+  serviceForm(serviceId) {
+    const service = this.services.find((s) => s.id === serviceId);
+    if (!service) return;
+
+    // Redirect to agencyinfo.html with agency slug and service ID as URL parameters
+    const agencySlug = service.agencies.slug;
+    const serviceName = encodeURIComponent(service.services.name);
+    const agencyName = encodeURIComponent(service.agencies.name);
+
+    // Build URL with parameters
+    // const url = `hire_service.html?agency=${agencySlug}&service=${serviceId}&serviceName=${serviceName}&agencyName=${agencyName}`;
+    const url = `hire_service.html`;
+    console.log("Redirecting to:", url);
+    window.location.href = url;
   }
 
   contactAgency(serviceId) {
