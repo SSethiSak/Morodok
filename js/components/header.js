@@ -10,10 +10,10 @@ const HeaderComponent = {
             </div>
             <nav class="hidden md:flex">
               <ul class="flex space-x-8">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="service.html" class="nav-link">Services</a></li>
-                <li><a href="agency.html" class="nav-link">Agency</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="/pages/index.html" class="nav-link">Home</a></li>
+                <li><a href="/pages/client/service.html" class="nav-link">Services</a></li>
+                <li><a href="/pages/client/agency.html" class="nav-link">Agency</a></li>
+                <li><a href="/pages/client/contact.html" class="nav-link">Contact</a></li>
               </ul>
             </nav>
             <button id="mobileMenuBtn" class="md:hidden p-2">
