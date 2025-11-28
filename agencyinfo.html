@@ -6,12 +6,13 @@
     <title>Morodok Services</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>   
+<body>
+   <!-- Header section: dev -->   
     <div class="bg-gray-900">
-        <header class="absolute inset-x-0 top-0 z-50">
+        <header class="absolute inset-x-0 top-0 z-50 ">
           <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
             <div class="flex lg:flex-1">
-              <a href="#" class="-m-1.5 p-1.5 text-sm/6 font-semibold text-white"> Morodok </a>
+              <a href="#" class="-m-1.5 p-1.5 text-2xl/4 font-semibold text-indigo-400"> Morodok </a>
             </div>
             <div class="flex lg:hidden">
               <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-200">
@@ -22,13 +23,14 @@
               </button>
             </div>
             <div class="hidden lg:flex lg:gap-x-12 ">
-              <a href="#" class="text-sm/6 font-semibold text-white">Home </a>
-              <a href="#" class="text-sm/6 font-semibold text-white">Services</a>
-              <a href="#" class="text-sm/6 font-semibold text-white">Agency</a>
+              <a href="index.html" class="text-sm/6 font-semibold text-white">Home </a>
+              <a href="service.html" class="text-sm/6 font-semibold text-white">Services</a>
+              <a href="agencyinfo.html" class="text-sm/6 font-semibold text-white">Agency</a>
+              <a href="#" class="text-sm/6 font-semibold text-white">Contact</a>
             </div>
-            <div class="hidden lg:flex lg:flex-1 lg:justify-end">
+            <!-- <div class="hidden lg:flex lg:flex-1 lg:justify-end">
               <a href="#" class="text-sm/6 font-semibold text-white">Log in <span aria-hidden="true">&rarr;</span></a>
-            </div>
+            </div> -->
           </nav>
         </header>
         <div class="relative isolate overflow-hidden bg-[#111727] px-6 py-24 sm:py-32 lg:overflow-visible lg:px-0">
@@ -43,13 +45,6 @@
                 </div>
               </div>
             </div>
-            <!-- <div class="-mt-12 -ml-12 p-12 sm:px-6 lg:top-4 lg:col-start-2 lg:row-span-2 lg:sticky lg:row-start-1 lg:grid lg:max-w-5xl lg:grid-cols-2 lg:gap-8 lg:overflow-hidden lg:px-8">
-              <img src="https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-secondary-product-shot.jpg" alt="Two each of gray, white, and black shirts laying flat." class="row-span-2 aspect-3/4 size-full rounded-lg object-cover max-lg:hidden" />
-              <img src="./media/business.jpg" alt="Model wearing plain black basic tee." class="col-start-2 aspect-3/2 size-full rounded-lg object-cover max-lg:hidden" />
-              <img src="https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-tertiary-product-shot-02.jpg" alt="Model wearing plain gray basic tee." class="col-start-2 row-start-2 aspect-3/2 size-full rounded-lg object-cover max-lg:hidden" />
-            </div> -->
-            <div class="-mt-12 -ml-12 p-12 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:overflow-hidden">
-            <img src="./media/agency_cover.jpg" alt="" class="w-3xl max-w-none rounded-xl bg-gray-800 shadow-xl ring-1 ring-white/10 sm:w-228" />
           </div>
             <div class="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
               <div class="lg:pr-4">
@@ -124,12 +119,5 @@
           </div>
         </div>
       </div>
-    
-
-      <!-- Add before closing </body> tag -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-cdn.js"></script>
-<script src="js/agencyinfo-params.js"></script>
-</body>
-      
+    </div>
 </body>
