@@ -22,7 +22,84 @@
     <div id="header-container"></div>
 
     <!-- Main -->
-    <main class="max-w-7xl mx-auto px-6 py-10"></main>
+    <main class="max-w-7xl mx-auto px-6 pt-32 pb-10">
+
+      <!-- Title -->
+      <h1 class="text-3xl font-semibold">Khmer Transcription Project</h1>
+
+      <!-- Meta -->
+      <div class="flex items-center gap-4 text-gray-600 mt-3">
+        <span>Posted last month</span>
+        <span class="flex items-center gap-1">
+        <img src="media/location.png" class="w-6 h-6" alt="User icon">
+          Worldwide
+        </span>
+      </div>
+
+
+
+      <!-- Info Boxes -->
+      <div class="grid md:grid-cols-2 gap-4 mt-10">
+        <div class="border p-4 rounded-lg">
+          <span class="flex items-center gap-1">
+          <img src="media/price-tag-icon.webp" class="w-6 h-6" alt="User icon">
+            Fixed-price
+          </span>
+          <p class="text-lg font-semibold">$35.00</p>
+        </div>
+
+        <div class="border p-4 rounded-lg">
+          <p class="text-lg font-semibold">Entry level</p>
+          <p class="text-gray-600">I am looking for freelancers with the lowest rates</p>
+        </div>
+      </div>
+
+      <!-- Application Form -->
+
+      <div class="mt-10">
+        <h2 class="text-2xl font-semibold mb-4">Interest in this Project?</h2>
+        <p class="mb-6 text-gray-700">
+          Please fill in the form below to apply for the Khmer Transcription Project. Make sure all fields are filled in correctly. 
+          We will review your submission and contact you with next steps.
+        </p>
+
+        <form class="max-w-md mx-auto">
+
+        <div class="grid md:grid-cols-2 md:gap-6">
+          <div class="relative z-0 w-full mb-5 group">
+              <input type="text" name="floating_first_name" id="floating_first_name" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+              <label for="floating_first_name" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">First name</label>
+          </div>
+          <div class="relative z-0 w-full mb-5 group">
+              <input type="text" name="floating_last_name" id="floating_last_name" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+              <label for="floating_last_name" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Last name</label>
+          </div>
+        </div>
+        <div class="relative z-0 w-full mb-5 group">
+            <input type="email" name="floating_email" id="floating_email" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+            <label for="floating_email" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Email address</label>
+        </div>
+        <div class="grid md:grid-cols-2 md:gap-6">
+          <div class="relative z-0 w-full mb-5 group">
+              <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" name="floating_phone" id="floating_phone" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+              <label for="floating_phone" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Phone number</label>
+          </div>
+          <div class="relative z-0 w-full mb-5 group">
+              <input type="text" name="floating_company" id="floating_company" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+              <label for="floating_company" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Company (Ex. Google)</label>
+          </div>
+        </div>
+        <div>
+          <label for="visitors" class="block mb-2.5 text-sm font-medium text-heading">Description of the task</label>
+          <input type="text" id="visitors" class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-base focus:ring-brand focus:border-brand block w-full px-3.5 py-3 shadow-xs placeholder:text-body" placeholder="" required />
+    
+        </div>
+        <div class="mb-5"></div>
+        <button type="submit" class="bg-blue-900 text-white border border-transparent hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 shadow font-medium rounded-lg text-sm px-4 py-2.5 focus:outline-none">
+          Submit
+        </button>
+      </form>
+    </main>
 
     <!-- Footer Container -->
     <div id="footer-container"></div>
