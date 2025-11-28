@@ -5,32 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Morodok Services</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/components/header.js"></script>
+    <script src="js/components/footer.js"></script>
+    <!-- Load supabase client (CDN version) -->
+    <script src="js/supabase-cdn.js"></script>
+    <!-- Load service manager (CDN version) -->
+    <script src="js/service-manager-cdn.js"></script>
+    <script src="js/script.js"></script>
+  </head>
+
 </head>
 <body>   
     <div class="bg-gray-900">
-        <header class="absolute inset-x-0 top-0 z-50">
-          <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
-            <div class="flex lg:flex-1">
-              <a href="#" class="-m-1.5 p-1.5 text-sm/6 font-semibold text-white"> Morodok </a>
-            </div>
-            <div class="flex lg:hidden">
-              <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-200">
-                <span class="sr-only">Open main menu</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
-                  <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-            </div>
-            <div class="hidden lg:flex lg:gap-x-12 ">
-              <a href="#" class="text-sm/6 font-semibold text-white">Home </a>
-              <a href="#" class="text-sm/6 font-semibold text-white">Services</a>
-              <a href="#" class="text-sm/6 font-semibold text-white">Agency</a>
-            </div>
-            <div class="hidden lg:flex lg:flex-1 lg:justify-end">
-              <a href="#" class="text-sm/6 font-semibold text-white">Log in <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </nav>
-        </header>
+      <div id="header-container"></div>
+      
         <div class="relative isolate overflow-hidden bg-[#111727] px-6 py-24 sm:py-32 lg:overflow-visible lg:px-0">
           <div class="absolute inset-0 -z-10 overflow-hidden"></div>
           <div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-y-10">
