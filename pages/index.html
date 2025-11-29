@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morodok - Professional Freelance Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/js/components/header.js"></script>
+    <script src="/js/components/footer.js"></script>
+  </head>
+  <body class="bg-[#111727] text-gray-100">
+
+    <div id="header-container"></div>
+
+    <main class="pt-20">
+      <!-- Hero Section -->
+      <section id="hero" class="min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto px-6 py-20">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Welcome Content -->
+            <div class="text-center lg:text-left">
+              <div class="animate-fade-in">
+                <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                  Welcome to
+                  <span class="text-white block">Morodok</span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-8 leading-relaxed">
+                  Your trusted partner for professional freelance services. We deliver quality work that exceeds expectations and helps your business thrive.
+                </p>
+
+                <!-- Service Highlights -->
+                <div class="flex flex-wrap gap-4 mb-8 justify-center lg:justify-start">
+                  <span class="px-4 py-2 bg-gray-800 rounded-full text-sm font-medium text-gray-200 shadow-sm">✏️ Proofreading</span>
+                  <span class="px-4 py-2 bg-gray-800 rounded-full text-sm font-medium text-gray-200 shadow-sm">🎨 Graphic Design</span>
+                  <span class="px-4 py-2 bg-gray-800 rounded-full text-sm font-medium text-gray-200 shadow-sm">📝 Translation</span>
+                  <span class="px-4 py-2 bg-gray-800 rounded-full text-sm font-medium text-gray-200 shadow-sm">🎯 Transcription</span>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                  <a href="/pages/client/service.html">
+                    <button class="px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg hover:bg-blue-700 transform hover:scale-105 transition duration-300 shadow-lg">
+                      Explore Our Services
+                    </button>
+                  </a>
+                  <a href="/pages/client/contact.html">
+                    <button class="px-8 py-4 border-2 border-blue-600 text-blue-600 text-lg font-semibold rounded-lg hover:bg-blue-600 hover:text-white transition duration-300">
+                      Learn More About Us
+                    </button>
+                  </a>
+                </div>
+
+                <div class="mt-10">
+                  <a href="/pages/agency/client_dashboard.html">
+                    <button class="px-40 py-5 bg-blue-600 text-white text-xl font-semibold rounded-lg hover:bg-blue-700 transform hover:scale-105 transition duration-300 shadow-xl">
+                      Log in As Agency →
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Image/Animation -->
+            <div class="flex justify-center lg:justify-end">
+              <img
+                class="h-auto max-w-full lg:max-w-lg transition-all duration-400 rounded-lg blur-xs hover:blur-none"
+                src="/media/main.png"
+                alt="image description"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats Section -->
+      <section class="py-16">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="p-6">
+              <div class="text-3xl font-bold text-blue-600 mb-2" id="projectsCount">0+</div>
+              <div class="text-gray-400">Projects Completed</div>
+            </div>
+            <div class="p-6">
+              <div class="text-3xl font-bold text-green-600 mb-2" id="clientsCount">0+</div>
+              <div class="text-gray-400">Happy Clients</div>
+            </div>
+            <div class="p-6">
+              <div class="text-3xl font-bold text-purple-600 mb-2" id="servicesCount">0</div>
+              <div class="text-gray-400">Services Offered</div>
+            </div>
+            <div class="p-6">
+              <div class="text-3xl font-bold text-orange-600 mb-2" id="experienceCount">0+</div>
+              <div class="text-gray-400">Years Experience</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action Section -->
+      <section class="py-20">
+        <div class="max-w-4xl mx-auto text-center px-6">
+          <h2 class="text-4xl font-bold mb-6">Ready to Get Started?</h2>
+          <p class="text-xl text-gray-400 mb-8">
+            Join hundreds of satisfied clients who trust Morodok for their professional service needs.
+          </p>
+          <a href="/pages/client/service.html">
+            <button class="px-10 py-5 bg-blue-600 text-white text-xl font-semibold rounded-lg hover:bg-blue-700 transform hover:scale-105 transition duration-300 shadow-xl">
+              View All Services →
+            </button>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#111727] text-gray-400 py-8">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <p>&copy; 2025 Morodok. All rights reserved.</p>
+        <p class="mt-2">Professional freelance services you can trust.</p>
+      </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+  </body>
+</html>
