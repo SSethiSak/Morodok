@@ -1,6 +1,6 @@
 // Header Component
 const HeaderComponent = {
-    template: `
+  template: `
     <header class="bg-gray-900 absolute inset-x-0 top-0 z-50">
     <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
       <div class="flex lg:flex-1">
@@ -38,7 +38,7 @@ const HeaderComponent = {
                  </svg>
               </div>
               <div class="flex-auto">
-                <a href="/pages/client/client-registration.html" class="block font-semibold text-white">
+                <a href="/pages/client/client_registration.html" class="block font-semibold text-white">
                   Login as a Client
                   <span class="absolute inset-0"></span>
                 </a>
@@ -52,7 +52,7 @@ const HeaderComponent = {
 
               </div>
               <div class="flex-auto">
-                <a href="/pages/agency/agency-register.html" class="block font-semibold text-white">
+                <a href="/pages/agency/agency_register.html" class="block font-semibold text-white">
                   Login as an Agency
                   <span class="absolute inset-0"></span>
                 </a>
@@ -99,36 +99,44 @@ const HeaderComponent = {
     </el-dialog>
 </header>
     `,
-  
-    init() {
-      this.render();
-      this.setActiveLink();
-    },
-  
-    render() {
-      const headerContainer = document.getElementById('header-container');
-      if (headerContainer) {
-        headerContainer.innerHTML = this.template;
-      }
-    },
-  
-    setActiveLink() {
-      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-      const navLinks = document.querySelectorAll('.nav-link');
-      
-      navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-          link.classList.add('text-blue-600', 'font-medium');
-          link.classList.remove('text-gray-600');
-        } else {
-          link.classList.add('text-gray-600', 'hover:text-blue-600', 'transition');
-          link.classList.remove('text-blue-600', 'font-medium');
-        }
-      });
+
+  init() {
+    this.render();
+    this.setActiveLink();
+  },
+
+  render() {
+    const headerContainer = document.getElementById("header-container");
+    if (headerContainer) {
+      headerContainer.innerHTML = this.template;
     }
-  };
-  
-  document.addEventListener('DOMContentLoaded', () => {
-    HeaderComponent.init();
-  });
+  },
+
+  setActiveLink() {
+    const currentPage =
+      window.location.pathname.split("/").pop() || "index.html";
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      if (
+        href === currentPage ||
+        (currentPage === "" && href === "index.html")
+      ) {
+        link.classList.add("text-blue-600", "font-medium");
+        link.classList.remove("text-gray-600");
+      } else {
+        link.classList.add(
+          "text-gray-600",
+          "hover:text-blue-600",
+          "transition"
+        );
+        link.classList.remove("text-blue-600", "font-medium");
+      }
+    });
+  },
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  HeaderComponent.init();
+});
