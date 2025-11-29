@@ -2,6 +2,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("form");
   if (!form) return;
 
+  if (form.dataset.initialized) return; // Prevent attaching the event listener multiple times
+  form.dataset.initialized = "true";
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -12,6 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn.disabled) return; // Prevent double submission
+
     const originalText = submitBtn.innerText;
     submitBtn.disabled = true;
     submitBtn.innerText = "Registering...";
