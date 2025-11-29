@@ -1,251 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Morodok Services</title>
     <!-- <link rel="stylesheet" href="css/style_agency.css"> -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-config.js"></script>
     <script src="/js/components/header.js"></script>
     <script src="/js/components/footer.js"></script>
-</head>
-<body>
+    <script src="/js/agency.js"></script>
+  </head>
+  <body>
     <div id="header-container"></div>
 
     <main class="p-20 bg-[#111727] min-h-screen">
-        <section id="services" class="mb-12">
-            <h1 class="text-5xl font-bold text-white mb-10">Audio <span class="text-[#15F5BA]">Transcription </span>Services</h1>
-            <h2 class="text-4xl font-semibold text-white mb-8"><mark class="px-7 pb-2.5 text-white bg-[#2c3e50] rounded-lg">Agencies</mark></h2>
-            <p class="text-xl text-gray-300 mb-8">Explore our trusted partner agencies worldwide</p>
+      <section id="services" class="mb-12">
+        <h1 class="text-5xl font-bold text-white mb-10">
+          Audio <span class="text-[#15F5BA]">Transcription </span>Services
+        </h1>
+        <h2 class="text-4xl font-semibold text-white mb-8">
+          <mark class="px-7 pb-2.5 text-white bg-[#2c3e50] rounded-lg"
+            >Agencies</mark
+          >
+        </h2>
+        <p class="text-xl text-gray-300 mb-8">
+          Explore our trusted partner agencies worldwide
+        </p>
 
-
-                <!-- SEARCH + RATING FILTER  -->
-            <div class="max-w-screen-xl mx-auto mb-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-4">
-                <!-- Search (flex grows) -->
-                <form class="w-full md:flex-1" onsubmit="return false;">
-                    <label for="search" class="sr-only">Search</label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                            <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" width="24" height="24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
-                        </div>
-                        <input type="search" id="search" class="block w-full p-3 ps-9 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="Search agencies..." />
-                        <button type="button" id="clear-search-btn" class="absolute end-1.5 bottom-1.5 text-black bg-[#15F5BA] hover:bg-[#0dd8a1] box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none">Clear</button>
-                    </div>
-                </form>
-
-                <!-- Rating filter -->
-                <div class="w-full md:w-56">
-                    <label for="rating-filter" class="sr-only">Filter by rating</label>
-                    <select id="rating-filter" class="w-full px-4 py-2 border border-gray-500 rounded-lg bg-[#111727] text-white focus:outline-none focus:ring-2 focus:ring-[#15F5BA]">
-                        <option value="">All Ratings</option>
-                        <option value="4.9">4.9+ Stars</option>
-                        <option value="4.7">4.7+ Stars</option>
-                        <option value="4.5">4.5+ Stars</option>
-                        <option value="4.0">4.0+ Stars</option>
-                    </select>
-                </div>
+        <!-- SEARCH + RATING FILTER  -->
+        <div
+          class="max-w-screen-xl mx-auto mb-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-4"
+        >
+          <!-- Search (flex grows) -->
+          <form class="w-full md:flex-1" onsubmit="return false;">
+            <label for="search" class="sr-only">Search</label>
+            <div class="relative">
+              <div
+                class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none"
+              >
+                <svg
+                  class="w-4 h-4 text-body"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  width="24"
+                  height="24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="2"
+                    d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+                  />
+                </svg>
+              </div>
+              <input
+                type="search"
+                id="search"
+                class="block w-full p-3 ps-9 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+                placeholder="Search agencies..."
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="absolute end-1.5 bottom-1.5 text-black bg-[#15F5BA] hover:bg-[#0dd8a1] box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none"
+              >
+                Clear
+              </button>
             </div>
-            <!-- Cards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-                
-                <!-- Agency Card 1 -->
-                <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden agency-card" data-name="Sethisak Ltd" data-tags="Transcription,Audio" data-rating="4.85">
-                    <div class="h-48 bg-[#7F8CAA]"></div>
-                    <div class="p-6">
-                        <h5 class="mb-2 text-2xl font-semibold text-gray-900">Sethisak Ltd</h5>
-                        <p class="text-gray-600 mb-4 line-clamp-3">Looking for reliable transcription? Our agency delivers accurate, professionally formatted audio-to-text conversion for interviews, meetings, lectures, podcasts, and more. We handle multiple speakers, technical terminology, and various audio formats with precision and confidentiality. Fast turnaround and top-tier quality guaranteed.</p>
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">Transcription</span>
-                            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">Audio</span>
-                        </div>
-                        <a href="agency_detail.html" class="inline-flex items-center text-white bg-[#15F5BA] hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-4 py-2.5 transition-colors">
-                            Hire
-                            <svg class="w-4 h-4 ms-1.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
-                        </a>
-                        <!-- Rating Section -->
-                        <div class="flex items-center mt-4">
-                            <svg class="w-5 h-5 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
-                            <p class="ms-2 text-sm font-bold text-heading">4.85</p>
-                            <span class="w-1 h-1 mx-1.5 bg-neutral-quaternary rounded-full"></span>
-                            <a href="#" class="text-sm font-medium text-heading underline hover:no-underline">12.3K reviews</a>
-                        </div>
+          </form>
 
-                    </div>
-                </div>
-
-                <!-- Agency Card 2 -->
-                <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden agency-card" data-name="Singyean Ltd" data-tags="Audio,Innovation" data-rating="4.67">
-                    <div class="h-48 bg-[#7F8CAA]"></div>
-                    <div class="p-6">
-                        <h5 class="mb-2 text-2xl font-semibold text-gray-900">Singyean Ltd</h5>
-                        <p class="text-gray-600 mb-4 line-clamp-3">Our team transcribes recordings quickly and accurately—perfect for students, creators, and businesses.</p>
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">Audio</span>
-                            <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">Innovation</span>
-                        </div>
-                        <a href="agency_detail.html" class="inline-flex items-center text-white bg-[#15F5BA] hover:bg-green-600 focus:ring-4 focus:ring-green-300 font-medium rounded-full text-sm px-4 py-2.5 transition-colors">
-                            Hire
-                            <svg class="w-4 h-4 ms-1.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
-                        </a>
-                        <!-- Rating Section -->
-                        <div class="flex items-center mt-4">
-                            <svg class="w-5 h-5 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
-                            <p class="ms-2 text-sm font-bold text-heading">4.67</p>
-                            <span class="w-1 h-1 mx-1.5 bg-neutral-quaternary rounded-full"></span>
-                            <a href="#" class="text-sm font-medium text-heading underline hover:no-underline">13.4K reviews</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Agency Card 3 -->
-                <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden agency-card" data-name="Sereyratanak Ltd" data-tags="Transcribe,Marketing" data-rating="4.79">
-                    <div class="h-48 bg-[#7F8CAA]"></div>
-                    <div class="p-6">
-                        <h5 class="mb-2 text-2xl font-semibold text-gray-900">Sereyratanak Ltd</h5>
-                        <p class="text-gray-600 mb-4 line-clamp-3">We provide high-accuracy transcription solutions designed for organizations that require dependable documentation.</p>
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="inline-block bg-pink-100 text-pink-800 text-xs font-semibold px-3 py-1 rounded-full">Transcribe</span>
-                            <span class="inline-block bg-pink-100 text-pink-800 text-xs font-semibold px-3 py-1 rounded-full">Marketing</span>
-                        </div>
-                        <a href="agency_detail.html" class="inline-flex items-center text-white bg-[#15F5BA] hover:bg-pink-600 focus:ring-4 focus:ring-pink-300 font-medium rounded-full text-sm px-4 py-2.5 transition-colors">
-                            Hire
-                            <svg class="w-4 h-4 ms-1.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
-                        </a>
-                        <!-- Rating Section -->
-                        <div class="flex items-center mt-4">
-                            <svg class="w-5 h-5 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
-                            <p class="ms-2 text-sm font-bold text-heading">4.79</p>
-                            <span class="w-1 h-1 mx-1.5 bg-neutral-quaternary rounded-full"></span>
-                            <a href="#" class="text-sm font-medium text-heading underline hover:no-underline">11K reviews</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Agency Card 4 -->
-                <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden agency-card" data-name="Sophanith Ltd" data-tags="Creative,Transcription" data-rating="4.98">
-                    <div class="h-48 bg-[#7F8CAA]"></div>
-                    <div class="p-6">
-                        <h5 class="mb-2 text-2xl font-semibold text-gray-900">Sophanith Ltd</h5>
-                        <p class="text-gray-600 mb-4 line-clamp-3">Got audio? We turn it into clean, ready-to-use text! 🎧✨
-Interviews, content ideas, study notes, podcast episodes—you name it, we transcribe it.</p>
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="inline-block bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full">Creative</span>
-                            <span class="inline-block bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full">Transcription</span>
-                        </div>
-                        <a href="agency_detail.html" class="inline-flex items-center text-white bg-[#15F5BA] hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-sm px-4 py-2.5 transition-colors">
-                            Hire
-                            <svg class="w-4 h-4 ms-1.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
-                        </a>
-                        <!-- Rating Section -->
-                        <div class="flex items-center mt-4">
-                            <svg class="w-5 h-5 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
-                            <p class="ms-2 text-sm font-bold text-heading">4.98</p>
-                            <span class="w-1 h-1 mx-1.5 bg-neutral-quaternary rounded-full"></span>
-                            <a href="#" class="text-sm font-medium text-heading underline hover:no-underline">27.3K reviews</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Agency Card 5 -->
-                <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden agency-card" data-name="Soxavin Ltd" data-tags="Medical,Transcribe" data-rating="4.88">
-                    <div class="h-48 bg-[#7F8CAA]"></div>
-                    <div class="p-6">
-                        <h5 class="mb-2 text-2xl font-semibold text-gray-900">Soxavin Ltd</h5>
-                        <p class="text-gray-600 mb-4 line-clamp-3">Our trained transcribers deliver polished, accurate transcripts with optional timestamps, speaker labeling, and formatting customization. Ideal for legal, medical, academic, and executive-level needs.</p>
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="inline-block bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full">Medical</span>
-                            <span class="inline-block bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full">Transcribe</span>
-                        </div>
-                        <a href="agency_detail.html" class="inline-flex items-center text-white bg-[#15F5BA] hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-300 font-medium rounded-full text-sm px-4 py-2.5 transition-colors">
-                            Hire
-                            <svg class="w-4 h-4 ms-1.5 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
-                        </a>
-                        <!-- Rating Section -->
-                        <div class="flex items-center mt-4">
-                            <svg class="w-5 h-5 text-yellow-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/></svg>
-                            <p class="ms-2 text-sm font-bold text-heading">4.88</p>
-                            <span class="w-1 h-1 mx-1.5 bg-neutral-quaternary rounded-full"></span>
-                            <a href="#" class="text-sm font-medium text-heading underline hover:no-underline">21.3K reviews</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
+          <!-- Rating filter -->
+          <div class="w-full md:w-56">
+            <label for="rating-filter" class="sr-only">Filter by rating</label>
+            <select
+              id="rating-filter"
+              class="w-full px-4 py-2 border border-gray-500 rounded-lg bg-[#111727] text-white focus:outline-none focus:ring-2 focus:ring-[#15F5BA]"
+            >
+              <option value="">All Ratings</option>
+              <option value="4.9">4.9+ Stars</option>
+              <option value="4.7">4.7+ Stars</option>
+              <option value="4.5">4.5+ Stars</option>
+              <option value="4.0">4.0+ Stars</option>
+            </select>
+          </div>
+        </div>
+        <!-- Cards Grid -->
+        <div
+          id="agency-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6"
+        >
+          <!-- Dynamic content will be loaded here -->
+        </div>
+      </section>
     </main>
 
     <div id="footer-container"></div>
 
-    <script>
-        // Search functionality
-        document.getElementById('search').addEventListener('input', function(e) {
-            const query = e.target.value.toLowerCase();
-            const cards = document.querySelectorAll('.agency-card');
-            
-            cards.forEach(card => {
-                const name = card.dataset.name.toLowerCase();
-                const tags = card.dataset.tags.toLowerCase();
-                const matches = name.includes(query) || tags.includes(query);
-                card.style.display = matches ? '' : 'none';
-            });
-        });
-
-        // Clear search button
-        document.getElementById('clear-search-btn').addEventListener('click', function() {
-            document.getElementById('search').value = '';
-            document.querySelectorAll('.agency-card').forEach(card => {
-                card.style.display = '';
-            });
-        });
-
-        // Rating filter functionality
-        document.getElementById('rating-filter').addEventListener('change', function(e) {
-            const minRating = e.target.value ? parseFloat(e.target.value) : 0;
-            const cards = document.querySelectorAll('.agency-card');
-            
-            cards.forEach(card => {
-                const rating = parseFloat(card.dataset.rating);
-                card.style.display = rating >= minRating ? '' : 'none';
-            });
-        });
-
-        (function() {
-            // find all paragraphs that use line-clamp-3 (long descriptions)
-            const clampParas = Array.from(document.querySelectorAll('.line-clamp-3'));
-
-            clampParas.forEach((p, idx) => {
-                // wrap paragraph so button placement is consistent
-                const wrapper = document.createElement('div');
-                wrapper.className = 'desc-wrapper';
-                p.parentNode.insertBefore(wrapper, p);
-                wrapper.appendChild(p);
-
-                // create toggle button
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'mb-5 text-sm text-[#15F5BA] hover:underline read-more-btn';
-                btn.setAttribute('aria-expanded', 'false');
-                btn.textContent = 'Read more';
-
-                btn.addEventListener('click', () => {
-                    const isClamped = p.classList.contains('line-clamp-3');
-                    if (isClamped) {
-                        p.classList.remove('line-clamp-3'); // show full text
-                        btn.textContent = 'Show less';
-                        btn.setAttribute('aria-expanded', 'true');
-                    } else {
-                        p.classList.add('line-clamp-3'); // collapse back
-                        btn.textContent = 'Read more';
-                        btn.setAttribute('aria-expanded', 'false');
-                        // optional: scroll into view so user stays on the card
-                        p.closest('.agency-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
-                });
-
-                wrapper.appendChild(btn);
-            });
-        })();
-
-    </script>
-</body>
+  </body>
 </html>
