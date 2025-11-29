@@ -10,6 +10,14 @@ class ServiceManager {
   }
 
   async init() {
+    // Check if we are on a page that needs this manager
+    if (!document.getElementById("services-container")) {
+      console.log(
+        "ServiceManager: No services container found, skipping initialization."
+      );
+      return;
+    }
+
     // Wait for apiClient to be available
     if (!window.apiClient) {
       console.log("Waiting for API client...");
