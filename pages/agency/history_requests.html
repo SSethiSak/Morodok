@@ -11,7 +11,32 @@
 </head>
 <body class="bg-[#111727]">
 
-    <div id="header-container"></div>
+    <div class="bg-gray-900">
+        <header class="fixed inset-x-0 top-0 z-50 backdrop-blur-md bg-gray-900/80">
+          <nav aria-label="Global" class="mx-auto max-w-7xl flex items-center justify-between p-6 lg:px-8">
+            <div class="flex lg:flex-1">
+              <a href="/pages/index.html" class="text-2xl font-semibold text-indigo-400 tracking-wide hover:text-indigo-300 transition">
+                Morodok
+              </a>
+            </div>
+      
+            <!-- Mobile Menu Button -->
+            <div class="flex lg:hidden">
+              <button type="button" class="p-2.5 text-gray-200 hover:text-white transition">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6">
+                  <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+      
+            <div class="hidden lg:flex lg:gap-x-12">
+              <a href="agency_dashboard.html" class="text-sm font-semibold text-gray-200 hover:text-white transition">Agency Dashboard </a>
+              <a href="client_dashboard.html" class="text-sm font-semibold text-gray-200 hover:text-white transition">Client Dashboard </a>
+              <a href="history_requests.html" class="text-sm font-semibold text-gray-200 hover:text-white transition">History</a>
+            </div>
+          </nav>
+        </header>
+      </div>
 
     <main class="p-12 max-w-5xl mx-auto mt-20">
         <h1 class="text-4xl font-bold text-white mb-8">Requests History</h1>
