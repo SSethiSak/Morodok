@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.querySelector("form");
+  const form = document.getElementById("agency-signup-form");
   if (!form) return;
 
   if (form.dataset.initialized) return; // Prevent attaching the event listener multiple times
@@ -21,57 +21,56 @@ document.addEventListener("DOMContentLoaded", () => {
     submitBtn.disabled = true;
     submitBtn.innerText = "Registering...";
 
-    const formData = {
-      firstName: document.getElementById("first-name")?.value,
-      lastName: document.getElementById("last-name")?.value,
-      company: document.getElementById("company")?.value,
-      email: document.getElementById("email")?.value,
-      phone: document.getElementById("phone-number")?.value,
-      description:
-        document.getElementById("description")?.value ||
-        document.getElementById("message")?.value,
-    };
+    const firstName = document.getElementById("first-name").value;
+    const lastName = document.getElementById("last-name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const phone = document.getElementById("phone-number").value;
+    const companyName = document.getElementById("company").value;
+    const description = document.getElementById("description").value;
+
+    // Generate a slug from the company name
+    const slug =
+      companyName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
 
     try {
-      // Generate slug from company name + random suffix
-      const slug =
-        formData.company.toLowerCase().replace(/[^a-z0-9]+/g, "-") +
-        "-" +
-        Date.now().toString().slice(-4);
-
       // 1. Insert into agencies table
-      const { data: agency, error: agencyError } = await window.supabaseClient
-        .from("agencies")
-        .insert({
-          name: formData.company,
-          slug: slug,
-          description: formData.description,
-          phone: formData.phone,
-          business_hours: { monday: "9am-5pm" }, // Default
-        })
-        .select()
-        .single();
+      const { data: agencyData, error: agencyError } =
+        await window.supabaseClient
+          .from("agencies")
+          .insert([
+            {
+              name: companyName,
+              slug: slug,
+              description: description,
+              phone: phone,
+              password: password, // Storing as requested
+            },
+          ])
+          .select()
+          .single();
 
       if (agencyError) throw agencyError;
 
       // 2. Insert into agency_info table
       const { error: infoError } = await window.supabaseClient
         .from("agency_info")
-        .insert({
-          agency_id: agency.id,
-          contact_email: formData.email,
-          contact_phone: formData.phone,
-          detailed_description: formData.description,
-          verified: false,
-        });
+        .insert([
+          {
+            agency_id: agencyData.id,
+            contact_email: email,
+            contact_phone: phone,
+            detailed_description: `Contact Person: ${firstName} ${lastName}`,
+          },
+        ]);
 
       if (infoError) throw infoError;
 
-      alert("Registration successful! Welcome to Morodok.");
-      window.location.href = "agency_dashboard.html";
-    } catch (err) {
-      console.error("Registration error:", err);
-      alert("Registration failed: " + err.message);
+      alert("Registration successful! Please log in.");
+      window.location.href = "agency_login.html";
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Registration failed: " + error.message);
       submitBtn.disabled = false;
       submitBtn.innerText = originalText;
     }
