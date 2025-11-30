@@ -33,7 +33,7 @@
           <a href="#" class="text-sm/6 font-semibold text-white">Contact</a>
         </div>
         <div class="hidden lg:flex lg:flex-1 lg:justify-end">
-          <a href="#" class="text-sm/6 font-semibold text-white">Log in <span aria-hidden="true">&rarr;</span></a>
+          <a href="agency_login.html" class="text-sm/6 font-semibold text-white">Log in <span aria-hidden="true">&rarr;</span></a>
         </div>
       </nav>
     </header>
@@ -47,7 +47,7 @@
       <p class="mt-2 text-lg/8 text-gray-400">Please fill your information accordingly.</p>
     </div>
     <!-- Form filling -->
-    <form action="#" method="POST" class="mx-auto mt-16 max-w-xl sm:mt-20">
+    <form id="agency-signup-form" class="mx-auto mt-16 max-w-xl sm:mt-20">
       <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
         <div>
           <label for="first-name" class="block text-sm/6 font-semibold text-white">First name</label>
@@ -65,6 +65,12 @@
           <label for="email" class="block text-sm/6 font-semibold text-white"> Company Email</label>
           <div class="mt-2.5">
             <input id="email" type="email" name="email" autocomplete="email" class="block w-full rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500" />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="password" class="block text-sm/6 font-semibold text-white"> Company password</label>
+          <div class="mt-2.5">
+            <input id="password" type="password" name="password" autocomplete="password" class="block w-full rounded-md bg-white/5 px-3.5 py-2 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500" />
           </div>
         </div>
         <div class="sm:col-span-2">
@@ -122,8 +128,6 @@
     </a>
   </div>
 </div>
-
-<script src="/js/agency-register.js"></script>
 
 </body>
 </html>
