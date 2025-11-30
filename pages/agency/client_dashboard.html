@@ -6,6 +6,9 @@
     <title>Morodok - Professional Freelance Services</title>
     <link rel="stylesheet" href="/css/style.css" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Add Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/supabase-cdn.js"></script>
     <script src="/js/components/header.js"></script>
     <script src="/js/components/footer.js"></script>
   </head>
@@ -47,105 +50,124 @@
              <h1 class="text-5xl text-white font-semibold mb-6">Client Requests</h1>
 
             <!-- Grid container for cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-              <!-- Card 1 -->
-              <div class="border border-gray-400 rounded-2xl p-6 bg-white text-black">
-                <h2 class="text-2xl font-semibold mb-6">Landing page</h2>
-                <div class="grid grid-cols-2 gap-4 mb-2">
-                  <p>First name: <span>Sam</span></p>
-                  <p>Last name: <span>Khan</span></p>
-                </div>
-                <p class="mt-2 mb-2">Email: <span>somkhan@gmail.com</span></p>
-                <p class="mt-2 mb-2">Phone Number: <span>+855 9057682</span></p>
-                <p class="mt-2 mb-2">Company: <span>Furniture</span></p>
-                <p class="mt-2 mb-2">Description of task</p>
-                <div class="border border-gray-400 rounded-xl p-4 leading-relaxed mb-4">
-                  I want a people who can design my furniture poster to promote for the year end sale.
-                </div>
-                <div class="flex justify-between">
-                  <button class="px-6 py-2 text-white rounded-xl border border-green-700 bg-green-500 hover:bg-green-600 transition">
-                    Accept
-                  </button>
-                  <button class="px-6 py-2 text-white rounded-xl border border-red-700 bg-red-500 hover:bg-red-600 transition">
-                    Reject
-                  </button>
-                </div>
-              </div>
-
-              <!-- Card 2 -->
-              <div class="border border-gray-400 rounded-2xl p-6 bg-white text-black">
-                <h2 class="text-2xl font-semibold mb-6">Social media poster</h2>  
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                  <p>First name: <span>Anna</span></p>
-                  <p>Last name: <span>Lee</span></p>
-                </div>
-                <p>Email: <span>annalee@gmail.com</span></p>
-                <p class="mt-2 mb-2">Phone Number: <span>+855 9123456</span></p>
-                <p class="mt-2 mb-2">Company: <span>Fashion</span></p>
-                <p class="mt-2 mb-2">Description of task</p>
-                <div class="border border-gray-400 rounded-xl p-4 leading-relaxed mb-4">
-                  Looking for a social media poster to promote new clothing collection.
-                </div>
-                <div class="flex justify-between">
-                  <button class="px-6 py-2 text-white rounded-xl border border-green-700 bg-green-500 hover:bg-green-600 transition">
-                    Accept
-                  </button>
-                  <button class="px-6 py-2 text-white rounded-xl border border-red-700 bg-red-500 hover:bg-red-600 transition">
-                    Reject
-                  </button>
-                </div>
-              </div>
-
-              <!-- Card 3 -->
-              <div class="border border-gray-400 rounded-2xl p-6 bg-white text-black">
-                <h2 class="text-2xl font-semibold mb-6">Khmer Audio Transcription</h2>
-                <div class="grid grid-cols-2 gap-4 mb-2">
-                  <p>First name: <span>Sok</span></p>
-                  <p>Last name: <span>Ratanak</span></p>
-                </div>
-                <p class="mt-2 mb-2">Email: <span>sokratanak@gmail.com</span></p>
-                <p class="mt-2 mb-2">Phone Number: <span>+855 97654321</span></p>
-                <p class="mt-2 mb-2">Company: <span>Media</span></p>
-                <p class="mt-2 mb-2">Description of task</p>
-                <div class="border border-gray-400 rounded-xl p-4 leading-relaxed mb-4">
-                  I need help transcribing several Khmer audio recordings from group discussions into readable text. I want all important points to be captured clearly.
-                </div>
-                <div class="flex justify-between">
-                  <button class="px-6 py-2 text-white rounded-xl border border-green-700 bg-green-500 hover:bg-green-600 transition">
-                    Accept
-                  </button>
-                  <button class="px-6 py-2 text-white rounded-xl border border-red-700 bg-red-500 hover:bg-red-600 transition">
-                    Reject
-                  </button>
-                </div>
-              </div>
-
-              <!-- Card 4 -->
-              <div class="border border-gray-400 rounded-2xl p-6 bg-white text-black">
-                <h2 class="text-2xl font-semibold mb-6">Khmer Translation</h2>
-                <div class="grid grid-cols-2 gap-4 mb-2">
-                  <p>First name: <span>Chenda</span></p>
-                  <p>Last name: <span>Phan</span></p>
-                </div>
-                <p class="mt-2 mb-2">Email: <span>chendaphan@gmail.com</span></p>
-                <p class="mt-2 mb-2">Phone Number: <span>+855 98765432</span></p>
-                <p class="mt-2 mb-2">Company: <span>Translation Services</span></p>
-                <p class="mt-2 mb-2">Description of task</p>
-                <div class="border border-gray-400 rounded-xl p-4 leading-relaxed mb-4">
-                  I need help translating several English documents into Khmer. The translation should be clear, correct, and easy to understand.
-                </div>
-                <div class="flex justify-between">
-                  <button class="px-6 py-2 text-white rounded-xl border border-green-700 bg-green-500 hover:bg-green-600 transition">
-                    Accept
-                  </button>
-                  <button class="px-6 py-2 text-white rounded-xl border border-red-700 bg-red-500 hover:bg-red-600 transition">
-                    Reject
-                  </button>
-                </div>
-              </div>
+            <div id="requests-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="col-span-full text-center text-white text-xl">Loading requests...</div>
             </div>
             
   </body>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const client = window.supabaseClient;
+      const container = document.getElementById('requests-container');
+
+      if (!client) {
+          container.innerHTML = '<p class="text-white">Error: Supabase client not initialized.</p>';
+          return;
+      }
+
+      try {
+          // Fetch requests from Supabase
+          const { data: requests, error } = await client
+              .from('hiring_requests')
+              .select('*')
+              .order('created_at', { ascending: false });
+
+          if (error) throw error;
+
+          container.innerHTML = ''; // Clear loading state
+
+          if (!requests || requests.length === 0) {
+              container.innerHTML = '<p class="text-white col-span-full text-center text-xl">No requests found.</p>';
+              return;
+          }
+
+          requests.forEach(req => {
+              // Parse name
+              const nameParts = (req.client_name || 'Unknown User').split(' ');
+              const firstName = nameParts[0];
+              const lastName = nameParts.slice(1).join(' ') || '';
+
+              // Parse description to find Company if possible
+              // Format was: `${description}\n\nCompany: ${company}\nPhone: ${phone}`
+              let description = req.project_description || '';
+              let company = 'N/A';
+              
+              // Try to extract company from description if not available elsewhere
+              const companyMatch = description.match(/Company:\s*(.*?)(\n|$)/);
+              if (companyMatch) {
+                  company = companyMatch[1].trim();
+              }
+
+              // Clean description for display (remove Company/Phone lines if they exist to avoid duplication)
+              let displayDesc = description;
+              if (displayDesc.includes('Company:')) {
+                  displayDesc = displayDesc.split('Company:')[0].trim();
+              }
+
+              const card = document.createElement('div');
+              card.className = 'border border-gray-400 rounded-2xl p-6 bg-white text-black flex flex-col';
+              card.innerHTML = `
+                  <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-2xl font-semibold">${req.project_title || 'Untitled Project'}</h2>
+                    <span class="px-2 py-1 text-xs rounded-full ${getStatusColor(req.status)} text-white capitalize">${req.status}</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4 mb-2">
+                      <p>First name: <span class="font-medium">${firstName}</span></p>
+                      <p>Last name: <span class="font-medium">${lastName}</span></p>
+                  </div>
+                  <p class="mt-2 mb-2">Email: <span class="font-medium">${req.client_email || 'N/A'}</span></p>
+                  <p class="mt-2 mb-2">Phone Number: <span class="font-medium">${req.phone || 'N/A'}</span></p>
+                  <p class="mt-2 mb-2">Company: <span class="font-medium">${company}</span></p>
+                  <p class="mt-2 mb-2 font-semibold">Description of task</p>
+                  <div class="border border-gray-400 rounded-xl p-4 leading-relaxed mb-4 min-h-[100px] whitespace-pre-wrap flex-grow">
+                      ${displayDesc || 'No description provided.'}
+                  </div>
+                  <div class="flex justify-between gap-4 mt-auto">
+                      <button onclick="updateStatus('${req.id}', 'accepted')" class="flex-1 px-6 py-2 text-white rounded-xl border border-green-700 bg-green-500 hover:bg-green-600 transition">
+                          Accept
+                      </button>
+                      <button onclick="updateStatus('${req.id}', 'rejected')" class="flex-1 px-6 py-2 text-white rounded-xl border border-red-700 bg-red-500 hover:bg-red-600 transition">
+                          Reject
+                      </button>
+                  </div>
+              `;
+              container.appendChild(card);
+          });
+
+      } catch (err) {
+          console.error('Error fetching requests:', err);
+          container.innerHTML = `<p class="text-red-500 col-span-full text-center">Error loading requests: ${err.message}</p>`;
+      }
+    });
+
+    function getStatusColor(status) {
+        switch(status) {
+            case 'accepted': return 'bg-green-500';
+            case 'rejected': return 'bg-red-500';
+            default: return 'bg-yellow-500';
+        }
+    }
+
+    // Function to handle status updates
+    async function updateStatus(id, status) {
+        if(!confirm(`Are you sure you want to mark this request as ${status}?`)) return;
+        
+        const client = window.supabaseClient;
+        try {
+            const { error } = await client
+                .from('hiring_requests')
+                .update({ status: status })
+                .eq('id', id);
+            
+            if (error) throw error;
+            
+            alert(`Request ${status} successfully!`);
+            window.location.reload(); // Reload to refresh list
+        } catch (err) {
+            console.error('Error updating status:', err);
+            alert('Failed to update status: ' + err.message);
+        }
+    }
+  </script>
     <div id="footer-container"></div>
 </html>
