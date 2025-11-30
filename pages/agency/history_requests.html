@@ -1,272 +1,370 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Request History — Accepted / Declined</title>
-    <link rel="stylesheet" href="../css/request-styles.css">
+    <!-- <link rel="stylesheet" href="../css/request-styles.css" /> -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/components/header.js" defer></script>
     <script src="../js/components/footer.js" defer></script>
-</head>
-<body class="bg-[#111727]">
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body class="bg-[#111727]">
     <div class="bg-gray-900">
-        <header class="fixed inset-x-0 top-0 z-50 backdrop-blur-md bg-gray-900/80">
-          <nav aria-label="Global" class="mx-auto max-w-7xl flex items-center justify-between p-6 lg:px-8">
-            <div class="flex lg:flex-1">
-              <a href="/pages/index.html" class="text-2xl font-semibold text-indigo-400 tracking-wide hover:text-indigo-300 transition">
-                Morodok
-              </a>
-            </div>
-      
-            <!-- Mobile Menu Button -->
-            <div class="flex lg:hidden">
-              <button type="button" class="p-2.5 text-gray-200 hover:text-white transition">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6">
-                  <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-            </div>
-      
-            <div class="hidden lg:flex lg:gap-x-12">
-              <a href="agency_dashboard.html" class="text-sm font-semibold text-gray-200 hover:text-white transition">Agency Dashboard </a>
-              <a href="client_dashboard.html" class="text-sm font-semibold text-gray-200 hover:text-white transition">Client Dashboard </a>
-              <a href="history_requests.html" class="text-sm font-semibold text-gray-200 hover:text-white transition">History</a>
-            </div>
-          </nav>
-        </header>
-      </div>
+      <header
+        class="fixed inset-x-0 top-0 z-50 backdrop-blur-md bg-gray-900/80"
+      >
+        <nav
+          aria-label="Global"
+          class="mx-auto max-w-7xl flex items-center justify-between p-6 lg:px-8"
+        >
+          <div class="flex lg:flex-1">
+            <a
+              href="/pages/index.html"
+              class="text-2xl font-semibold text-indigo-400 tracking-wide hover:text-indigo-300 transition"
+            >
+              Morodok
+            </a>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <div class="flex lg:hidden">
+            <button
+              type="button"
+              class="p-2.5 text-gray-200 hover:text-white transition"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                class="size-6"
+              >
+                <path
+                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="hidden lg:flex lg:gap-x-12">
+            <a
+              href="agency_dashboard.html"
+              class="text-sm font-semibold text-gray-200 hover:text-white transition"
+              >Agency Dashboard
+            </a>
+            <a
+              href="client_dashboard.html"
+              class="text-sm font-semibold text-gray-200 hover:text-white transition"
+              >Client Dashboard
+            </a>
+            <a
+              href="history_requests.html"
+              class="text-sm font-semibold text-gray-200 hover:text-white transition"
+              >History</a
+            >
+          </div>
+        </nav>
+      </header>
+    </div>
 
     <main class="p-12 max-w-5xl mx-auto mt-20">
-        <h1 class="text-4xl font-bold text-white mb-8">Requests History</h1>
-        <p class="text-gray-300 mb-4">Closed requests (accepted and declined) with agency reasons and message history.</p>
+      <h1 class="text-4xl font-bold text-white mb-8">Requests History</h1>
+      <p class="text-gray-300 mb-4">
+        Closed requests (accepted and declined) with agency reasons and message
+        history.
+      </p>
 
-        <!-- Search + Filter -->
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-            <div class="flex items-center gap-3 w-full md:w-2/3">
-                <div class="relative w-full">
-                    <input id="history-search" type="search" placeholder="Search by client, title or details..." 
-                        class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#15F5BA]" />
-                    <button id="clear-search" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white hidden">✕</button>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <button class="history-filter px-4 py-2 rounded-full bg-gray-700 text-white text-sm font-semibold" data-filter="all">All</button>
-                <button class="history-filter px-4 py-2 rounded-full bg-green-600 text-white text-sm font-semibold" data-filter="accepted">Accepted</button>
-                <button class="history-filter px-4 py-2 rounded-full bg-red-600 text-white text-sm font-semibold" data-filter="declined">Declined</button>
-            </div>
+      <!-- Search + Filter -->
+      <div
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8"
+      >
+        <div class="flex items-center gap-3 w-full md:w-2/3">
+          <div class="relative w-full">
+            <input
+              id="history-search"
+              type="search"
+              placeholder="Search by client, title or details..."
+              class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#15F5BA]"
+            />
+            <button
+              id="clear-search"
+              class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white hidden"
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
-        <!-- Accepted Request Card -->
-        <section class="mb-8">
-            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <div class="bg-green-700 text-white p-6">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-2xl font-bold" id="accepted-title">Podcast Episode Transcription</h2>
-                            <p class="text-sm mt-1">Status: <span class="font-semibold">ACCEPTED</span> — responded on <span class="font-medium">Aug 20, 2025</span></p>
-                        </div>
-                        <div class="text-right">
-                            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Accepted</span>
-                        </div>
-                    </div>
-                </div>
+        <div class="flex items-center gap-2">
+          <button
+            class="history-filter px-4 py-2 rounded-full bg-gray-700 text-white text-sm font-semibold"
+            data-filter="all"
+          >
+            All
+          </button>
+          <button
+            class="history-filter px-4 py-2 rounded-full bg-green-600 text-white text-sm font-semibold"
+            data-filter="accepted"
+          >
+            Accepted
+          </button>
+          <button
+            class="history-filter px-4 py-2 rounded-full bg-red-600 text-white text-sm font-semibold"
+            data-filter="declined"
+          >
+            Declined
+          </button>
+        </div>
+      </div>
 
-                <div class="p-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        <div>
-                            <h3 class="font-semibold mb-2">Client</h3>
-                            <p class="text-gray-900 font-medium">Thida T.</p>
-                            <p class="text-gray-600">thidat3@example.com</p>
-                            <p class="text-gray-600">A-Tunes</p>
-                        </div>
-
-                        <div>
-                            <h3 class="font-semibold mb-2">Agency response (reason)</h3>
-                            <p class="text-gray-900">We can take this job and deliver within 48 hours with speaker labels and timestamps. Price includes light proofreading.</p>
-                            <p class="text-sm text-gray-500 mt-2">Response by: <span class="font-medium">Transcription Team</span></p>
-                        </div>
-                    </div>
-
-                    <div class="mb-6">
-                        <h3 class="font-semibold mb-2">Project details</h3>
-                        <p class="text-gray-900 mb-2">45-minute podcast episode, 2 speakers, provide timestamps at 30s intervals.</p>
-                        <div class="flex gap-6 text-gray-700">
-                            <div><span class="font-semibold">$120</span> Budget</div>
-                            <div><span class="font-semibold">Deadline:</span> Sep 01, 2025</div>
-                        </div>
-                    </div>
-
-                    <div class="mb-6">
-                        <h3 class="font-semibold mb-2">Attachments</h3>
-                        <div class="bg-gray-50 p-4 rounded">
-                            <div class="flex items-center justify-between mb-2">
-                                <div class="text-gray-900">podcast-ep1.mp3</div>
-                                <a class="text-[#15F5BA] hover:underline" href="#">Download</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="font-semibold mb-3">Message history</h3>
-                        <div class="bg-gray-50 p-4 rounded max-h-56 overflow-y-auto">
-                            <div class="mb-4 p-3 rounded bg-blue-50">
-                                <div class="flex justify-between text-sm text-gray-700 mb-1">
-                                    <span class="font-semibold">Agency</span>
-                                    <span>Aug 20, 2025 — 10:24 AM</span>
-                                </div>
-                                <div class="text-gray-900">We accept. We'll start tomorrow and deliver in 48 hours.</div>
-                            </div>
-
-                            <div class="mb-4 p-3 rounded bg-gray-100">
-                                <div class="flex justify-between text-sm text-gray-700 mb-1">
-                                    <span class="font-semibold">Client</span>
-                                    <span>Aug 19, 2025 — 8:15 PM</span>
-                                </div>
-                                <div class="text-gray-900">Please add speaker labels and timestamps. Is that possible?</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Declined Request Card -->
-        <section>
-            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <div class="bg-red-700 text-white p-6">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-2xl font-bold" id="declined-title">Medical Interview Transcription</h2>
-                            <p class="text-sm mt-1">Status: <span class="font-semibold">DECLINED</span> — responded on <span class="font-medium">Aug 10, 2025</span></p>
-                        </div>
-                        <div class="text-right">
-                            <span class="inline-block bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">Declined</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        <div>
-                            <h3 class="font-semibold mb-2">Client</h3>
-                            <p class="text-gray-900 font-medium">Dr. Chen</p>
-                            <p class="text-gray-600">chen@example.org</p>
-                            <p class="text-gray-600">HealthLab</p>
-                        </div>
-
-                        <div>
-                            <h3 class="font-semibold mb-2">Agency response (reason)</h3>
-                            <p class="text-gray-900">Declined due to required HIPAA-compliant workflow and current lack of certified data handling for medical recordings.</p>
-                            <p class="text-sm text-gray-500 mt-2">Response by: <span class="font-medium">Compliance Team</span></p>
-                        </div>
-                    </div>
-
-                    <div class="mb-6">
-                        <h3 class="font-semibold mb-2">Project details</h3>
-                        <p class="text-gray-900 mb-2">Sensitive medical interview (30 minutes) requiring secure handling and redaction of personal data.</p>
-                        <div class="flex gap-6 text-gray-700">
-                            <div><span class="font-semibold">$250</span> Budget</div>
-                            <div><span class="font-semibold">Deadline:</span> Aug 18, 2025</div>
-                        </div>
-                    </div>
-
-                    <div class="mb-6">
-                        <h3 class="font-semibold mb-2">Attachments</h3>
-                        <div class="bg-gray-50 p-4 rounded">
-                            <div class="flex items-center justify-between mb-2">
-                                <div class="text-gray-900">interview-recording.wav</div>
-                                <a class="text-[#15F5BA] hover:underline" href="#">Download</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="font-semibold mb-3">Message history</h3>
-                        <div class="bg-gray-50 p-4 rounded max-h-56 overflow-y-auto">
-                            <div class="mb-4 p-3 rounded bg-gray-100">
-                                <div class="flex justify-between text-sm text-gray-700 mb-1">
-                                    <span class="font-semibold">Client</span>
-                                    <span>Aug 09, 2025 — 5:12 PM</span>
-                                </div>
-                                <div class="text-gray-900">We need transcription with redaction of PHI. Is that possible?</div>
-                            </div>
-
-                            <div class="mb-4 p-3 rounded bg-red-50">
-                                <div class="flex justify-between text-sm text-gray-700 mb-1">
-                                    <span class="font-semibold">Agency</span>
-                                    <span>Aug 10, 2025 — 9:03 AM</span>
-                                </div>
-                                <div class="text-gray-900">We must decline: we currently do not meet HIPAA-compliant requirements for medical data handling.</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+      <div id="history-container">
+        <p class="text-gray-400">Loading history...</p>
+      </div>
     </main>
 
     <script>
-    // Simple client-side search + filter for the static history page
-    document.addEventListener('DOMContentLoaded', () => {
-        const searchInput = document.getElementById('history-search');
-        const clearBtn = document.getElementById('clear-search');
-        const filterButtons = document.querySelectorAll('.history-filter');
-        const sections = [
-            { el: document.querySelector('section.mb-8'), status: 'accepted' },
-            { el: document.querySelectorAll('section')[1], status: 'declined' } // second section
-        ];
+      document.addEventListener("DOMContentLoaded", async () => {
+        // Initialize Supabase
+        const supabaseUrl = "https://dqecyivamvujpzpnrfol.supabase.co"; // Replace with your actual URL
+        const supabaseKey =
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxZWN5aXZhbXZ1anB6cG5yZm9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEyODg4MTIsImV4cCI6MjA3Njg2NDgxMn0.yUbj35qe4pQYBZzIogSwYFBhtIV_WrAQ2GH0KoYrfY0"; // Replace with your actual Key
 
-        let activeFilter = 'all';
+        const { createClient } = supabase;
+        const sb = createClient(supabaseUrl, supabaseKey);
 
+        const container = document.getElementById("history-container");
+        const searchInput = document.getElementById("history-search");
+        const clearBtn = document.getElementById("clear-search");
+        const filterButtons = document.querySelectorAll(".history-filter");
+        let activeFilter = "all";
+
+        // Fetch Data
+        async function fetchHistory() {
+          const { data, error } = await sb
+            .from("hiring_requests")
+            .select(
+              `
+                    *,
+                    agency_services (
+                      services (
+                        name
+                      )
+                    ),
+                    request_responses (
+                        agency_message,
+                        proposed_price,
+                        proposed_timeline,
+                        response_type
+                    ),
+                    request_messages (
+                        sender_type,
+                        sender_name,
+                        message_text,
+                        created_at
+                    )
+                `
+            )
+            .in("status", ["accepted", "declined"])
+            .order("created_at", { ascending: false });
+
+          if (error) {
+            console.error("Error fetching history:", error);
+            container.innerHTML = `<p class="text-red-500">Error loading history. Please check console.</p>`;
+            return;
+          }
+          renderHistory(data || []);
+        }
+
+        function renderHistory(requests) {
+          if (requests.length === 0) {
+            container.innerHTML =
+              '<p class="text-gray-400">No history found.</p>';
+            return;
+          }
+
+          container.innerHTML = requests
+            .map((req) => {
+              const isAccepted =
+                (req.status || "").toLowerCase() === "accepted";
+              const theme = isAccepted ? "green" : "red";
+              const statusLabel = isAccepted ? "ACCEPTED" : "DECLINED";
+              const dateStr = req.created_at
+                ? new Date(req.created_at).toLocaleDateString()
+                : "N/A";
+
+              // Safe access to properties
+              const clientName = req.client_name || "Unknown Client";
+              const clientEmail = req.client_email || "";
+              const clientPhone = req.phone || "";
+              const serviceName =
+                req.agency_services?.services?.name || "Service Request";
+
+              // Get response details (assuming one response per request)
+              const responseObj =
+                (req.request_responses && req.request_responses[0]) || {};
+              const responseMsg =
+                responseObj.agency_message || "No response recorded.";
+              const budget = responseObj.proposed_price
+                ? `$${responseObj.proposed_price}`
+                : "N/A";
+              const deadline = responseObj.proposed_timeline || "N/A";
+
+              const description = req.project_description || "";
+
+              // Messages
+              let messagesHtml = "";
+              if (
+                req.request_messages &&
+                Array.isArray(req.request_messages) &&
+                req.request_messages.length > 0
+              ) {
+                // Sort messages by time
+                const sortedMessages = req.request_messages.sort(
+                  (a, b) => new Date(a.created_at) - new Date(b.created_at)
+                );
+
+                messagesHtml = sortedMessages
+                  .map(
+                    (m) => `
+                        <div class="mb-4 p-3 rounded ${
+                          m.sender_type === "agency"
+                            ? "bg-blue-50"
+                            : "bg-gray-100"
+                        }">
+                            <div class="flex justify-between text-sm text-gray-700 mb-1">
+                                <span class="font-semibold">${
+                                  m.sender_name || "User"
+                                } (${m.sender_type || "Unknown"})</span>
+                                <span>${
+                                  m.created_at
+                                    ? new Date(m.created_at).toLocaleString()
+                                    : ""
+                                }</span>
+                            </div>
+                            <div class="text-gray-900">${
+                              m.message_text || ""
+                            }</div>
+                        </div>
+                    `
+                  )
+                  .join("");
+              } else {
+                messagesHtml =
+                  '<p class="text-gray-500 text-sm">No messages.</p>';
+              }
+
+              return `
+                <section class="history-card mb-8" data-status="${(
+                  req.status || ""
+                ).toLowerCase()}">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="bg-${theme}-700 text-white p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h2 class="text-2xl font-bold">${
+                                      req.project_title || "Untitled Request"
+                                    }</h2>
+                                    <p class="text-indigo-200 text-sm font-medium mb-1">${serviceName}</p>
+                                    <p class="text-sm mt-1">Status: <span class="font-semibold">${statusLabel}</span> — ${dateStr}</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block bg-${theme}-100 text-${theme}-800 px-3 py-1 rounded-full text-sm font-semibold">${
+                req.status
+              }</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <h3 class="font-semibold mb-2">Client</h3>
+                                    <p class="text-gray-900 font-medium">${clientName}</p>
+                                    <p class="text-gray-600">${clientEmail}</p>
+                                    <p class="text-gray-600">${clientPhone}</p>
+                                </div>
+
+                                <div>
+                                    <h3 class="font-semibold mb-2">Agency response (reason)</h3>
+                                    <p class="text-gray-900">${responseMsg}</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="font-semibold mb-2">Project details</h3>
+                                <p class="text-gray-900 mb-2">${description}</p>
+                                <div class="flex gap-6 text-gray-700">
+                                    <div><span class="font-semibold">${budget}</span> Budget</div>
+                                    <div><span class="font-semibold">Timeline:</span> ${deadline}</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="font-semibold mb-3">Message history</h3>
+                                <div class="bg-gray-50 p-4 rounded max-h-56 overflow-y-auto">
+                                    ${messagesHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+            })
+            .join("");
+
+          applyFilter(); // Apply filter initially
+        }
+
+        // Search & Filter Logic
         function normalize(text) {
-            return (text || '').toString().toLowerCase();
+          return (text || "").toString().toLowerCase();
         }
 
         function applyFilter() {
-            const q = normalize(searchInput.value);
-            sections.forEach(s => {
-                const el = s.el;
-                if (!el) return;
-                // gather searchable text inside this card
-                const text = normalize(el.textContent);
-                const matchesQuery = q === '' || text.includes(q);
-                const matchesFilter = activeFilter === 'all' || activeFilter === s.status;
-                el.style.display = (matchesQuery && matchesFilter) ? '' : 'none';
-            });
+          const q = normalize(searchInput.value);
+          const cards = document.querySelectorAll(".history-card");
+
+          cards.forEach((el) => {
+            const status = el.dataset.status;
+            const text = normalize(el.textContent);
+            const matchesQuery = q === "" || text.includes(q);
+            const matchesFilter =
+              activeFilter === "all" || activeFilter === status;
+            el.style.display = matchesQuery && matchesFilter ? "" : "none";
+          });
         }
 
-        // search input events
-        searchInput.addEventListener('input', () => {
-            clearBtn.classList.toggle('hidden', searchInput.value.trim() === '');
-            applyFilter();
+        searchInput.addEventListener("input", () => {
+          clearBtn.classList.toggle("hidden", searchInput.value.trim() === "");
+          applyFilter();
         });
-        clearBtn.addEventListener('click', () => {
-            searchInput.value = '';
-            clearBtn.classList.add('hidden');
-            applyFilter();
-        });
-
-        // filter buttons events
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                filterButtons.forEach(b => b.classList.remove('ring-2', 'ring-[#15F5BA]'));
-                e.currentTarget.classList.add('ring-2', 'ring-[#15F5BA]');
-                activeFilter = e.currentTarget.dataset.filter || 'all';
-                applyFilter();
-            });
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          clearBtn.classList.add("hidden");
+          applyFilter();
         });
 
-        // initialize: highlight "All"
-        filterButtons[0]?.classList.add('ring-2', 'ring-[#15F5BA]');
-        applyFilter();
-    });
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            filterButtons.forEach((b) =>
+              b.classList.remove("ring-2", "ring-[#15F5BA]")
+            );
+            e.currentTarget.classList.add("ring-2", "ring-[#15F5BA]");
+            activeFilter = e.currentTarget.dataset.filter || "all";
+            applyFilter();
+          });
+        });
+
+        // Initial setup
+        filterButtons[0]?.classList.add("ring-2", "ring-[#15F5BA]");
+        fetchHistory();
+      });
     </script>
 
     <div id="footer-container"></div>
-    
-</body>
+  </body>
 </html>
