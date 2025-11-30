@@ -38,7 +38,7 @@ const HeaderComponent = {
                  </svg>
               </div>
               <div class="flex-auto">
-                <a href="/pages/client/client_registration.html" class="block font-semibold text-white">
+                <a href="/pages/client/client-login.html" class="block font-semibold text-white">
                   Login as a Client
                   <span class="absolute inset-0"></span>
                 </a>
@@ -52,7 +52,7 @@ const HeaderComponent = {
 
               </div>
               <div class="flex-auto">
-                <a href="/pages/agency/agency_register.html" class="block font-semibold text-white">
+                <a href="/pages/agency/agency-login.html" class="block font-semibold text-white">
                   Login as an Agency
                   <span class="absolute inset-0"></span>
                 </a>
@@ -88,8 +88,8 @@ const HeaderComponent = {
                   <a href="/pages/client/contact.html" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5">Contact</a>
                 </div>
                 <div class="py-6">
-                  <a href="/pages/client/client-registration.html" class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5">Log in as Client </a>
-                  <a href="/pages/agency/agency-register.html" class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5">Log in as Agency </a>
+                  <a href="/pages/client/client-login.html" class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5">Log in as Client </a>
+                  <a href="/pages/agency/agency-login.html" class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5">Log in as Agency </a>
                 </div>
               </div>
             </div>
