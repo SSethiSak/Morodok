@@ -96,7 +96,7 @@ class ServiceManager {
         </div>
 
         <div class="flex gap-3">
-          <button class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 see-more-btn">
+          <button class="px-6 py-2 bg-[#15F5BA] text-black font-semibold rounded-lg hover:bg-blue-700 hover:text-white see-more-btn">
             See more
           </button>
           <button class="px-6 py-2 border border-blue-600 text-blue-600 font-semibold rounded-lg hover:bg-blue-50 contact-btn">

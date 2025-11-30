@@ -4,7 +4,7 @@ const HeaderComponent = {
     <header class="bg-gray-900 absolute inset-x-0 top-0 z-50">
     <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
       <div class="flex lg:flex-1">
-        <h1 class="text-sm/6 font-semibold text-white"> Morodok </h1>
+        <h1 class="text-xl font-bold text-[#15F5BA]"> Morodok </h1>
       </div>
       <div class="flex lg:hidden">
         <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-200">
