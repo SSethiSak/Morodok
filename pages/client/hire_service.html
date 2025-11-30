@@ -16,6 +16,119 @@
     <!-- Load service manager (CDN version) -->
     <script src="/js/service-manager-cdn.js"></script>
     <script src="/js/script.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        const serviceId = params.get('id');
+
+        if (!serviceId) {
+          // Display a user-friendly error message if no ID is present
+          document.body.innerHTML = `
+            <div class="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+                <div class="bg-white p-8 rounded-lg shadow-md text-center max-w-md mx-auto mt-20">
+                    <svg class="mx-auto h-12 w-12 text-red-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <h1 class="text-xl font-bold text-gray-900 mb-2">Service Not Found</h1>
+                    <p class="text-gray-600 mb-6">We couldn't identify the service you're looking for. Please return to the services list to select a service.</p>
+                    <a href="/pages/index.html" class="inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Browse Services
+                    </a>
+                </div>
+            </div>
+          `;
+          return;
+        }
+
+        const client = window.supabaseClient;
+        if (!client) {
+            console.error('Supabase client not found');
+            return;
+        }
+
+        // Fetch service details
+        const { data: service, error } = await client
+          .from('agency_services')
+          .select(`
+            *,
+            services (name),
+            agencies (name)
+          `)
+          .eq('id', serviceId)
+          .single();
+
+        if (error) {
+          console.error('Error fetching service:', error);
+          alert('Could not load service details.');
+          return;
+        }
+
+        // Update UI
+        document.getElementById('service-title').textContent = service.services.name;
+        document.getElementById('service-price').textContent = '$' + service.price;
+        document.getElementById('service-level').textContent = service.level;
+        
+        const applyText = document.getElementById('apply-text');
+        if (applyText) {
+            applyText.innerHTML = `Please fill in the form below to apply for the <strong>${service.services.name}</strong> provided by <strong>${service.agencies.name}</strong>. Make sure all fields are filled in correctly. We will review your submission and contact you with next steps.`;
+        }
+
+        // Handle form submission
+        const form = document.getElementById('hire-form');
+        if (form) {
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('floating_first_name').value;
+            const lastName = document.getElementById('floating_last_name').value;
+            const email = document.getElementById('floating_email').value;
+            const phone = document.getElementById('floating_phone').value;
+            const company = document.getElementById('floating_company').value;
+            const description = document.getElementById('visitors').value;
+
+            // Since the database column is now 'text', we can allow formatting like +, -, spaces.
+            if (!phone || !phone.trim()) {
+                alert('Please enter a phone number.');
+                return;
+            }
+
+            const fullDescription = `${description}\n\nCompany: ${company}\nPhone: ${phone}`;
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+              // Log for debugging
+              console.log('Submitting request with phone:', phone);
+
+              const { error: submitError } = await client
+                .from('hiring_requests')
+                .insert({
+                  agency_service_id: serviceId,
+                  client_name: `${firstName} ${lastName}`,
+                  client_email: email,
+                  phone: phone, // Send the phone number as entered (text)
+                  project_title: `Hiring Request: ${service.services.name}`,
+                  project_description: fullDescription,
+                  status: 'pending'
+                });
+
+              if (submitError) throw submitError;
+
+              alert('Request submitted successfully!');
+              window.location.href = '/pages/index.html';
+            } catch (err) {
+              console.error('Error submitting request:', err);
+              alert('Failed to submit request: ' + err.message);
+              submitBtn.disabled = false;
+              submitBtn.textContent = originalBtnText;
+            }
+          });
+        }
+      });
+    </script>
   </head>
   <body>
     <!-- Header Container - Will be populated by JavaScript -->
@@ -25,7 +138,7 @@
     <main class="max-w-7xl mx-auto px-6 pt-32 pb-10">
 
       <!-- Title -->
-      <h1 class="text-3xl font-semibold">Khmer Transcription Project</h1>
+      <h1 id="service-title" class="text-3xl font-semibold">Loading Service...</h1>
 
       <!-- Meta -->
       <div class="flex items-center gap-4 text-gray-600 mt-3">
@@ -36,8 +149,6 @@
         </span>
       </div>
 
-
-
       <!-- Info Boxes -->
       <div class="grid md:grid-cols-2 gap-4 mt-10">
         <div class="border p-4 rounded-lg">
@@ -45,11 +156,11 @@
           <img src="/media/price-tag-icon.webp" class="w-6 h-6" alt="User icon">
             Fixed-price
           </span>
-          <p class="text-lg font-semibold">$35.00</p>
+          <p id="service-price" class="text-lg font-semibold">...</p>
         </div>
 
         <div class="border p-4 rounded-lg">
-          <p class="text-lg font-semibold">Entry level</p>
+          <p id="service-level" class="text-lg font-semibold">...</p>
           <p class="text-gray-600">I am looking for freelancers with the lowest rates</p>
         </div>
       </div>
@@ -58,12 +169,12 @@
 
       <div class="mt-10">
         <h2 class="text-2xl font-semibold mb-4">Interest in this Project?</h2>
-        <p class="mb-6 text-gray-700">
-          Please fill in the form below to apply for the Khmer Transcription Project. Make sure all fields are filled in correctly. 
+        <p id="apply-text" class="mb-6 text-gray-700">
+          Please fill in the form below to apply. Make sure all fields are filled in correctly. 
           We will review your submission and contact you with next steps.
         </p>
 
-        <form class="max-w-md mx-auto">
+        <form id="hire-form" class="max-w-md mx-auto">
 
         <div class="grid md:grid-cols-2 md:gap-6">
           <div class="relative z-0 w-full mb-5 group">
@@ -81,7 +192,7 @@
         </div>
         <div class="grid md:grid-cols-2 md:gap-6">
           <div class="relative z-0 w-full mb-5 group">
-              <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" name="floating_phone" id="floating_phone" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
+              <input type="tel" name="floating_phone" id="floating_phone" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " required />
               <label for="floating_phone" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Phone number</label>
           </div>
           <div class="relative z-0 w-full mb-5 group">

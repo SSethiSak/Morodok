@@ -252,14 +252,8 @@ class ServiceManager {
     const service = this.services.find((s) => s.id === serviceId);
     if (!service) return;
 
-    // Redirect to agencyinfo.html with agency slug and service ID as URL parameters
-    const agencySlug = service.agencies.slug;
-    const serviceName = encodeURIComponent(service.services.name);
-    const agencyName = encodeURIComponent(service.agencies.name);
-
-    // Build URL with parameters
-    // const url = `hire_service.html?agency=${agencySlug}&service=${serviceId}&serviceName=${serviceName}&agencyName=${agencyName}`;
-    const url = `hire_service.html`;
+    // Redirect to hire_service.html with service ID
+    const url = `/pages/client/hire_service.html?id=${serviceId}`;
     console.log("Redirecting to:", url);
     window.location.href = url;
   }
