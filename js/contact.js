@@ -1,5 +1,6 @@
 window.onload = function(){
     const form = document.querySelector("form");
+    
     form.addEventListener("submit", function(event) {
         event.preventDefault();
         const first_name = document.getElementById("first-name").value;

@@ -1,6 +1,5 @@
 import { createClient } from "https://cdn.skypack.dev/@supabase/supabase-js@2";
 
-// Replace with your Supabase URL and anon key
 const SUPABASE_URL = "https://dqecyivamvujpzpnrfol.supabase.co";
 const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxZWN5aXZhbXZ1anB6cG5yZm9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEyODg4MTIsImV4cCI6MjA3Njg2NDgxMn0.yUbj35qe4pQYBZzIogSwYFBhtIV_WrAQ2GH0KoYrfY0";
