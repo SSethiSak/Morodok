@@ -125,17 +125,19 @@ Morodok/
 ├── css/
 │   └── style.css           # Global custom styles
 ├── js/
-│   ├── components/         # Reusable UI components (Header, Footer)
-│   ├── agencyinfo-params.js# Logic for dynamic Agency Profile page
-│   ├── service-manager-cdn.js # Logic for Service Listing page
-│   ├── supabase-cdn.js     # Supabase client initialization & API wrapper
-│   └── script.js           # General UI interactions
+│   ├── components/                             # Reusable UI components (Header, Footer)
+│   ├── agencyinfo-params.js                    # Logic for dynamic Agency Profile page
+│   ├── contact.js                              # Logic for API with EmailJS
+│   ├── agency-(login/dashboard/register).js    # Logic for dynamic Agency login/dashboard/register page
+│   ├── service-manager-cdn.js                  # Logic for Service Listing page
+│   ├── supabase-cdn.js                         # Supabase client initialization & API wrapper
+│   └── script.js                               # General UI interactions
 ├── pages/
-│   ├── index.html          # Landing page
-│   ├── client/             # Client-facing views (Service, Agency Info, Contact)
-│   └── agency/             # Agency-facing views (Dashboard, Register)
-├── media/                  # Static image assets
-└── README.md               # Project documentation
+│   ├── index.html                              # Landing page
+│   ├── client/                                 # Client-facing views (Service, Agency Page, Agency Info, Contact, History Requests)
+│   └── agency/                                 # Agency-facing views (Dashboard, Register, Login, History Requests)
+├── media/                                      # Static image assets
+└── README.md                                   # Project documentation
 ```
 
 ---
